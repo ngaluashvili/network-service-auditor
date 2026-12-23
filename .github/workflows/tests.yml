@@ -24,4 +24,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run mocked unit tests
-        run: pytest -v
+        run: python -m pytest -v
