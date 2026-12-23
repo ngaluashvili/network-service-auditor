@@ -1,0 +1,5 @@
+# Core scanning wrapper around the OS nmap binary
+python-nmap==0.7.1
+
+# Automated test runner for mocked unit tests
+pytest==8.3.5

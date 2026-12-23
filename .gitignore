@@ -1,0 +1,27 @@
+# Python bytecode and cache directories
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated audit reports
+audit_report.*
+reports/
+
+# Environment and OS/editor files
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

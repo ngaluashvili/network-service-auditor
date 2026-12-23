@@ -1,0 +1,60 @@
+{
+  "rules": [
+    {
+      "id": "SSH-001",
+      "name": "Outdated OpenSSH Version",
+      "pattern": "\\bOpenSSH\\s+[1-7]\\.",
+      "severity": "HIGH",
+      "remediation": "Upgrade OpenSSH to a currently supported 9.x release and disable legacy SSH algorithms and ciphers."
+    },
+    {
+      "id": "FTP-001",
+      "name": "Vulnerable vsftpd 2.3.4 Banner",
+      "pattern": "\\bvsftpd\\s+2\\.3\\.4\\b",
+      "severity": "HIGH",
+      "remediation": "Immediately decommission or upgrade vsftpd 2.3.4 (known backdoor vulnerability) to a patched version or replace with SFTP."
+    },
+    {
+      "id": "TELNET-001",
+      "name": "Unencrypted Telnet Service",
+      "pattern": "\\btelnet\\b",
+      "severity": "HIGH",
+      "remediation": "Disable Telnet immediately because credentials travel in plaintext; replace with SSH using key-based authentication."
+    },
+    {
+      "id": "HTTP-001",
+      "name": "Outdated Apache HTTP Server",
+      "pattern": "\\bApache\\s+(?:httpd\\s+)?(?:2\\.2\\.|2\\.4\\.(?:[0-9]|[1-4][0-9])\\b)",
+      "severity": "MEDIUM",
+      "remediation": "Upgrade Apache HTTP Server to the latest maintained 2.4.x release and set 'ServerTokens Prod' to limit banner disclosure."
+    },
+    {
+      "id": "HTTP-002",
+      "name": "Outdated nginx Web Server",
+      "pattern": "\\bnginx\\s+(?:0\\.|1\\.(?:[0-9]|1[0-8])\\b)",
+      "severity": "MEDIUM",
+      "remediation": "Upgrade nginx to a supported mainline or stable branch and enable 'server_tokens off;' to reduce version exposure."
+    },
+    {
+      "id": "SMB-001",
+      "name": "Exposed SMB Service (Port 445)",
+      "pattern": "\\b(?:microsoft-ds|Samba\\s+smbd)\\b",
+      "severity": "MEDIUM",
+      "remediation": "Restrict SMB (TCP/445) to trusted internal VLANs via firewalls, disable SMBv1, and enforce SMB signing."
+    },
+    {
+      "id": "RDP-001",
+      "name": "Exposed RDP Service (Port 3389)",
+      "pattern": "\\b(?:ms-wbt-server|Microsoft\\s+Terminal\\s+Services)\\b",
+      "severity": "MEDIUM",
+      "remediation": "Restrict RDP (TCP/3389) behind a VPN or bastion host, require Network Level Authentication (NLA), and enforce MFA."
+    },
+    {
+      "id": "FTP-002",
+      "name": "Plaintext FTP Service Exposure",
+      "pattern": "^ftp\\b",
+      "severity": "LOW",
+      "remediation": "Verify whether plaintext FTP is strictly required; prefer SFTP or FTPS to protect credentials and file transfers in transit."
+    }
+  ]
+}
